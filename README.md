@@ -1,132 +1,156 @@
 # Eye-Tracking Usability Study
 
-## Descripción del proyecto
+##  Descripción del proyecto
 
-Este proyecto académico implementa una prueba básica de usabilidad web mediante **eye-tracking**, utilizando **WebGazer.js** para el seguimiento de la mirada del usuario y **Heatmap.js** para la visualización de mapas de calor. El objetivo principal es analizar las zonas de atención visual en una interfaz web simple y relacionar los resultados con principios de usabilidad y diseño centrado en el usuario.
+Este proyecto académico implementa un sistema completo de análisis de usabilidad web mediante **eye-tracking**, utilizando **WebGazer.js** para el seguimiento de la mirada del usuario y **Heatmap.js** para la visualización de mapas de calor. 
 
-La solución se mantiene intencionalmente simple, priorizando el funcionamiento correcto del eye-tracking por sobre la complejidad visual o técnica de la interfaz.
+El sistema consta de tres etapas principales:
+1. **Calibración** de 9 puntos para ajustar el tracking a cada usuario
+2. **Tarea de usabilidad** en una página web de prueba (CloudFlow)
+3. **Visualización** mediante mapas de calor y análisis automático
+
+El objetivo es analizar las zonas de atención visual en una interfaz web y relacionar los resultados con principios de usabilidad y diseño centrado en el usuario.
 
 ---
 
 ## Objetivo
 
-Analizar el comportamiento visual de los usuarios al interactuar con una página web que contiene:
+Analizar el comportamiento visual de los usuarios al interactuar con una landing page que simula un producto SaaS (CloudFlow), identificando:
 
-* Un encabezado
-* Un bloque de contenido principal
-* Un botón de acción (Call To Action)
+* **Zonas de mayor atención visual** (hot zones)
+* **Elementos con baja o nula atención**
+* **Correspondencia entre jerarquía visual esperada y atención real**
+* **Efectividad del Call-to-Action principal**
+* **Patrones de exploración visual** (patrón F, Z, etc.)
 
-A partir del seguimiento ocular, se busca identificar:
-
-* Zonas de mayor atención visual
-* Elementos con baja o nula atención
-* Correspondencia entre la jerarquía visual esperada y la atención real del usuario
+### Tarea del usuario:
+> **Encontrar y hacer clic en el botón de REGISTRO** dentro de 60 segundos
 
 ---
 
 ## Tecnologías utilizadas
 
-* **WebGazer.js** (versión clásica)
-
+### Core
+* **WebGazer.js v3.0+**
   * Seguimiento de la mirada mediante cámara web
-  * Algoritmo de regresión para estimación de coordenadas de mirada
-  * Ejecución completamente en el navegador
+  * Algoritmo de regresión ridge para estimación de coordenadas
+  * Ejecución completamente en el navegador (privacidad garantizada)
+  * Utiliza TensorFlow.js y MediaPipe Face Mesh
 
-* **Heatmap.js**
-
+* **Heatmap.js v2.0.5**
   * Generación de mapas de calor a partir de puntos de fijación visual
-  * Visualización superpuesta sobre la interfaz
+  * Visualización superpuesta sobre screenshot de la interfaz
+  * Controles interactivos (intensidad, radio, opacidad)
 
-* **HTML5 / CSS3 / JavaScript**
+### Adicionales
+* **TensorFlow.js v3.20.0** - Machine learning para detección facial
+* **MediaPipe Face Mesh** - Detección precisa de landmarks faciales (vía CDN)
+* **HTML5 / CSS3 / JavaScript vanilla** - Sin frameworks adicionales
 
-  * Estructura, estilos y lógica de la aplicación
 
----
-
-## Requisitos para la ejecución
-
-* Navegador moderno (Chrome, Edge o Firefox)
-* Cámara web funcional
-* Conexión a internet (para cargar librerías desde CDN)
-* **Node.js y npm** (para ejecutar el servidor local)
-* Servidor con **HTTPS** (requisito de WebGazer)
-
-> Para este proyecto se utiliza **GitHub Pages** o un servidor local levantado con npm.
+### Permisos
+* Acceso a la cámara web (se solicitará al iniciar)
 
 ---
 
 ## Estructura del proyecto
 
 ```
-eye-tracking-webgazer/
+eye-tracking-usability-study/
 │
-├── index.html        # Página principal del experimento
-├── styles.css        # Estilos de la interfaz
-├── script.js         # Lógica de eye-tracking y mapa de calor
-└── README.md         # Documento de análisis
+├── index.html                      # Página de bienvenida
+├── calibration.html                # Sistema de calibración (9 puntos)
+├── test-page.html                  # Página de prueba (CloudFlow)
+├── results.html                    # Visualización de resultados
+│
+├── css/
+│   ├── styles.css                  # Estilos globales
+│   ├── calibration.css             # Estilos de calibración
+│   ├── test-page.css               # Estilos de la página de prueba
+│   └── results.css                 # Estilos de visualización
+│
+├── js/
+│   ├── welcome.js                  # Lógica página inicial
+│   ├── utils.js                    # Utilidades compartidas
+│   ├── calibration.js              # Sistema de calibración
+│   ├── tracking.js                 # Captura de datos de mirada
+│   └── heatmap-visualization.js    # Renderizado de heatmap
+│
+├── package.json                    # Configuración npm
+├── README.md                       # Este archivo
+
 ```
 
 ---
 
 ## Instalación y ejecución
 
-1. Clonar o descargar el repositorio.
+### 1. Clonar o descargar el repositorio
 
-2. Instalar las dependencias:
+
+### 2. Instalar dependencias
 
 ```bash
 npm install
 ```
 
-3. Iniciar el servidor local:
+### 3. Iniciar servidor local
 
 ```bash
 npm start
 ```
 
-4. Acceder a la aplicación desde el navegador (generalmente en `http://localhost:8080`).
+El servidor se levantará en `http://localhost:8080`
+
+### 4. Acceder a la aplicación
+
+Abre tu navegador en:
+```
+http://localhost:8080
+```
 
 ---
 
-## Funcionamiento general
+## Diseño de la página de prueba
 
-1. El usuario accede a la página web y concede permiso para el uso de la cámara.
-2. WebGazer inicia el seguimiento ocular y registra las coordenadas de la mirada durante la interacción.
-3. El usuario realiza la tarea definida:
+La página **CloudFlow** simula una landing page real de producto SaaS con:
 
-   * **Encontrar y hacer clic en el botón de registro**.
-4. Durante un periodo de 30 a 60 segundos, se capturan los puntos de fijación visual.
-5. Heatmap.js genera un mapa de calor que muestra las zonas con mayor concentración de atención.
+* **Header** con logo y navegación
+* **Hero section** con título, subtítulo y CTAs
+* **Sección de características** (3 cards)
+* **Testimonial**
+* **CTA principal** - Botón "Registrarse Ahora" (objetivo de la tarea)
+* **Footer** con links
 
----
-
-## Análisis de usabilidad
-
-Los resultados obtenidos a partir del mapa de calor permiten evaluar la interfaz en relación con principios de usabilidad, tales como:
-
-* **Visibilidad del estado del sistema**: los elementos clave son visibles y reconocibles.
-* **Reconocimiento antes que recuerdo**: el botón de acción es explícito y fácil de identificar.
-* **Diseño estético y minimalista**: la ausencia de elementos distractores facilita la focalización visual.
+El diseño sigue principios modernos:
+* Gradientes vibrantes
+* Espaciado generoso
+* Jerarquía tipográfica clara
+* Elementos flotantes con animaciones
 
 ---
 
-## Evidencia
+## Referencias
 
-El repositorio incluye capturas de pantalla donde se observa:
-
-* El proceso de calibración de WebGazer
-* La captura de la mirada del usuario
-* El mapa de calor generado sobre la interfaz
-
----
-
-## Notas técnicas
-
-* Se utiliza la versión clásica de WebGazer para garantizar compatibilidad con entornos estáticos como GitHub Pages.
-* Todos los datos de seguimiento se procesan localmente en el navegador del usuario.
+* [WebGazer.js Documentation](https://webgazer.cs.brown.edu/)
+* [Heatmap.js Documentation](https://www.patrick-wied.at/static/heatmapjs/)
+* [MediaPipe Face Mesh](https://google.github.io/mediapipe/solutions/face_mesh.html)
+* Nielsen Norman Group - Eye Tracking Methodology
 
 ---
 
 ## Autor
 
-Proyecto académico de análisis de usabilidad web – 2025
+**Alejandro Ramírez UISEK**  
+Desarrollo: 2025  
+Tecnologías: WebGazer.js, Heatmap.js, TensorFlow.js, MediaPipe
+
+
+## Quick Start
+
+```bash
+# Instalación rápida
+npm install && npm start
+
+# Luego abre: http://localhost:8080
+```
