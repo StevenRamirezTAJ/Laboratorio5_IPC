@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <title>Calibración - Eye Tracking</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/calibration.css">
+</head>
+<body class="calibration-page">
+    <!-- Prediction dot - punto rojo de tracking -->
+    <div id="predictionDot"></div>
+
+    <!-- Instrucciones overlay -->
+    <div id="instructionsOverlay" class="overlay">
+        <div class="overlay-content">
+            <h2>Calibración del Sistema</h2>
+            <p>Verás aparecer <strong>9 puntos rojos</strong> en diferentes posiciones de la pantalla.</p>
+            <p><strong>Para cada punto:</strong></p>
+            <ol>
+                <li>Mira directamente al punto rojo</li>
+                <li>Haz clic sobre él <strong>5 veces</strong></li>
+                <li>Mantén tu mirada fija mientras haces clic</li>
+            </ol>
+            <p class="warning-text">⚠️ No muevas la cabeza durante el proceso</p>
+            <button id="startCalibration" class="btn-primary">Comenzar Calibración</button>
+        </div>
+    </div>
+
+    <!-- Video preview (opcional, se puede ocultar) -->
+    <div id="videoContainer" class="video-preview">
+        <video id="webgazerVideoFeed" autoplay playsinline></video>
+        <canvas id="webgazerFaceOverlay"></canvas>
+    </div>
+
+    <!-- Área de calibración -->
+    <div id="calibrationArea">
+        <!-- Los puntos de calibración se generarán dinámicamente -->
+    </div>
+
+    <!-- Panel de progreso -->
+    <div id="progressPanel" class="progress-panel">
+        <div class="progress-header">
+            <h3>Calibración en Proceso</h3>
+            <button id="toggleVideo" class="btn-secondary btn-small">Ocultar Video</button>
+        </div>
+        
+        <div class="progress-info">
+            <p>Punto: <strong><span id="currentPoint">1</span> / 9</strong></p>
+            <p>Clics en este punto: <strong><span id="clickCount">0</span> / 5</strong></p>
+        </div>
+
+        <div class="progress-bar-container">
+            <div id="progressBar" class="progress-bar"></div>
+        </div>
+
+        <p class="progress-instruction" id="currentInstruction">
+            Mira al punto y haz clic 5 veces
+        </p>
+
+        <div id="calibrationComplete" class="calibration-complete" style="display: none;">
+            <h3>✓ Calibración Completada</h3>
+            <p>Precisión estimada: <strong><span id="accuracyValue">--</span>%</strong></p>
+            <button id="continueBtn" class="btn-primary">Continuar al Ejercicio</button>
+            <button id="recalibrateBtn" class="btn-secondary">Recalibrar</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.20.0/dist/tf.min.js"></script>
+    <script src="https://webgazer.cs.brown.edu/webgazer.js"></script>
+    <script>
+        // Esperar a que WebGazer esté completamente cargado
+        window.addEventListener('load', function() {
+            console.log('Página cargada');
+            console.log('WebGazer disponible:', typeof webgazer !== 'undefined');
+            console.log('TensorFlow disponible:', typeof tf !== 'undefined');
+        });
+    </script>
+    <script src="js/utils.js"></script>
+    <script src="js/calibration.js"></script>
+</body>
+</html>

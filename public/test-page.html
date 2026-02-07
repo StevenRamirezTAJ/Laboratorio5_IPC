@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <title>CloudFlow - Transformación Digital</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/test-page.css">
+</head>
+<body class="test-page">
+    <!-- Punto de predicción (se puede ocultar después de 5s) -->
+    <div id="predictionDot"></div>
+
+    <!-- Modal de instrucciones -->
+    <div id="taskModal" class="task-modal">
+        <div class="modal-content">
+            <h2>Tarea de Usabilidad</h2>
+            <div class="task-description">
+                <p><strong>Escenario:</strong> Eres un emprendedor que busca digitalizar su negocio.</p>
+                <p><strong>Tu tarea:</strong></p>
+                <h3>Encuentra y haz clic en el botón de REGISTRO</h3>
+                <p class="task-note">Explora la página naturalmente, como lo harías en una situación real.</p>
+            </div>
+            <div class="timer-info">
+                <p>Duración: <strong>60 segundos</strong></p>
+                <p>El tracking visual comenzará cuando inicies la tarea.</p>
+            </div>
+            <button id="startTaskBtn" class="btn-primary btn-large">Iniciar Tarea</button>
+        </div>
+    </div>
+
+    <!-- Timer visible -->
+    <div id="timerDisplay" class="timer-display" style="display: none;">
+        <div class="timer-content">
+            <span class="timer-label">Tiempo restante:</span>
+            <span class="timer-value" id="timerValue">60</span>
+            <span class="timer-unit">s</span>
+        </div>
+    </div>
+
+    <!-- Página de prueba -->
+    <div class="page-wrapper">
+        <!-- Header -->
+        <header class="main-header">
+            <div class="header-container">
+                <div class="logo">
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                        <rect width="40" height="40" rx="8" fill="url(#logoGradient)"/>
+                        <path d="M12 20L18 14L24 20L30 14" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                        <defs>
+                            <linearGradient id="logoGradient" x1="0" y1="0" x2="40" y2="40">
+                                <stop offset="0%" stop-color="#FF6B6B"/>
+                                <stop offset="100%" stop-color="#4ECDC4"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <span class="logo-text">CloudFlow</span>
+                </div>
+                <nav class="main-nav">
+                    <a href="#inicio">Inicio</a>
+                    <a href="#servicios">Servicios</a>
+                    <a href="#precios">Precios</a>
+                    <a href="#contacto">Contacto</a>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Transforma tu <span class="highlight">Negocio</span> al Mundo Digital
+                </h1>
+                <p class="hero-subtitle">
+                    Plataforma todo-en-uno para gestionar, automatizar y escalar tu presencia online sin complicaciones técnicas
+                </p>
+                <div class="hero-cta">
+                    <button class="btn-primary btn-hero">Comenzar Gratis</button>
+                    <button class="btn-secondary btn-hero">Ver Demo</button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">15K+</span>
+                        <span class="stat-label">Negocios activos</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">4.9★</span>
+                        <span class="stat-label">Valoración</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">99.9%</span>
+                        <span class="stat-label">Uptime</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="floating-card card-1">
+                    <div class="card-icon">📊</div>
+                    <div class="card-text">Analytics en tiempo real</div>
+                </div>
+                <div class="floating-card card-2">
+                    <div class="card-icon">🚀</div>
+                    <div class="card-text">Deploy automático</div>
+                </div>
+                <div class="floating-card card-3">
+                    <div class="card-icon">🔒</div>
+                    <div class="card-text">Seguridad empresarial</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-section">
+            <h2 class="section-title">Todo lo que necesitas, en un solo lugar</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Rápido y Eficiente</h3>
+                    <p>Implementación en menos de 5 minutos. Sin código, sin complicaciones.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Seguro por Diseño</h3>
+                    <p>Encriptación de extremo a extremo y cumplimiento GDPR garantizado.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📈</div>
+                    <h3>Escalable</h3>
+                    <p>Crece desde 100 hasta 1M de usuarios sin cambiar de plataforma.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonial Section -->
+        <section class="testimonial-section">
+            <div class="testimonial-content">
+                <div class="quote-icon">"</div>
+                <blockquote class="testimonial-text">
+                    CloudFlow transformó completamente la manera en que gestionamos nuestro e-commerce. En 2 meses duplicamos las conversiones.
+                </blockquote>
+                <div class="testimonial-author">
+                    <div class="author-avatar">JP</div>
+                    <div class="author-info">
+                        <p class="author-name">Juan Pérez</p>
+                        <p class="author-role">CEO, TechStart SAS</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <div class="cta-content">
+                <h2 class="cta-title">¿Listo para empezar?</h2>
+                <p class="cta-subtitle">Únete a miles de negocios que ya están creciendo con CloudFlow</p>
+                <button id="registerButton" class="btn-register">
+                    Registrarse Ahora
+                </button>
+                <p class="cta-note">Sin tarjeta de crédito • Prueba gratis por 14 días</p>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="main-footer">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h4>Producto</h4>
+                    <a href="#">Funcionalidades</a>
+                    <a href="#">Precios</a>
+                    <a href="#">Seguridad</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Empresa</h4>
+                    <a href="#">Sobre nosotros</a>
+                    <a href="#">Blog</a>
+                    <a href="#">Carreras</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Soporte</h4>
+                    <a href="#">Centro de ayuda</a>
+                    <a href="#">Documentación</a>
+                    <a href="#">Contacto</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 CloudFlow. Todos los derechos reservados.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Completion Modal -->
+    <div id="completionModal" class="completion-modal" style="display: none;">
+        <div class="modal-content">
+            <h2>✓ Tarea Completada</h2>
+            <p>Se ha registrado tu interacción visual.</p>
+            <button id="viewHeatmapBtn" class="btn-primary btn-large">Ver Mapa de Calor</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.20.0/dist/tf.min.js"></script>
+    <script src="https://webgazer.cs.brown.edu/webgazer.js"></script>
+    <script>
+        // Esperar a que WebGazer esté completamente cargado
+        window.addEventListener('load', function() {
+            console.log('Página cargada');
+            console.log('WebGazer disponible:', typeof webgazer !== 'undefined');
+            console.log('TensorFlow disponible:', typeof tf !== 'undefined');
+        });
+    </script>
+    <script src="js/utils.js"></script>
+    <script src="js/tracking.js"></script>
+</body>
+</html>

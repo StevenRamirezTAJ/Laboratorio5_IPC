@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <title>Resultados - Mapa de Calor</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/results.css">
+</head>
+<body class="results-page">
+    <div class="results-container">
+        <header class="results-header">
+            <h1>Análisis de Eye-Tracking</h1>
+            <p class="subtitle">Mapa de calor de atención visual</p>
+        </header>
+
+        <div class="controls-panel">
+            <div class="control-group">
+                <label for="intensitySlider">Intensidad:</label>
+                <input type="range" id="intensitySlider" min="0" max="100" value="50">
+                <span id="intensityValue">50</span>
+            </div>
+            <div class="control-group">
+                <label for="radiusSlider">Radio:</label>
+                <input type="range" id="radiusSlider" min="10" max="100" value="40">
+                <span id="radiusValue">40</span>
+            </div>
+            <div class="control-group">
+                <label for="opacitySlider">Opacidad:</label>
+                <input type="range" id="opacitySlider" min="0" max="100" value="70">
+                <span id="opacityValue">70</span>
+            </div>
+            <div class="control-group">
+                <button id="toggleHeatmap" class="btn-secondary">Ocultar Mapa de Calor</button>
+                <button id="downloadData" class="btn-secondary">Descargar Datos JSON</button>
+            </div>
+        </div>
+
+        <div class="visualization-container">
+            <div id="heatmapContainer" class="heatmap-container">
+                <!-- El screenshot de la página se cargará aquí -->
+                <div id="pageScreenshot"></div>
+                <!-- El canvas del heatmap se superpondrá -->
+                <div id="heatmapCanvas"></div>
+            </div>
+        </div>
+
+        <div class="stats-panel">
+            <h2>Estadísticas de la Sesión</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">👁️</div>
+                    <div class="stat-content">
+                        <p class="stat-label">Puntos Registrados</p>
+                        <p class="stat-value" id="totalPoints">--</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⏱️</div>
+                    <div class="stat-content">
+                        <p class="stat-label">Duración</p>
+                        <p class="stat-value" id="duration">--</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🎯</div>
+                    <div class="stat-content">
+                        <p class="stat-label">Tarea Completada</p>
+                        <p class="stat-value" id="taskStatus">--</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-content">
+                        <p class="stat-label">Precisión Promedio</p>
+                        <p class="stat-value" id="avgAccuracy">--</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="analysis-section">
+            <h2>Análisis Preliminar</h2>
+            <div id="analysisContent" class="analysis-content">
+                <p class="loading-text">Generando análisis automático...</p>
+            </div>
+        </div>
+
+        <div class="actions-panel">
+            <button id="newTestBtn" class="btn-primary">Realizar Nueva Prueba</button>
+            <button id="exportReportBtn" class="btn-secondary">Exportar Reporte</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/heatmap.js@2.0.5/build/heatmap.min.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/heatmap-visualization.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "eye-tracking-usability",
+  "version": "1.0.0",
+  "description": "Análisis de usabilidad web mediante eye-tracking con WebGazer.js y mapas de calor",
+  "main": "index.js",
+  "scripts": {
+    "start": "npx live-server public --port=8080 --open=/index.html",
+    "dev": "npx live-server public --port=8080 --watch --open=/index.html"
+  },
+  "keywords": [
+    "eye-tracking",
+    "usability",
+    "heatmap",
+    "webgazer",
+    "ux"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  },
+  "dependencies": {
+    "heatmap.js": "^2.0.5"
+  }
+}

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <title>Eye Tracking Usability Study</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="welcome-page">
+    <div class="container">
+        <header class="welcome-header">
+            <h1>Estudio de Usabilidad con Eye-Tracking</h1>
+            <p class="subtitle">Análisis del comportamiento visual en interfaces web</p>
+        </header>
+
+        <main class="welcome-content">
+            <section class="info-card">
+                <h2>Bienvenido al Experimento</h2>
+                <p>Este estudio utiliza tecnología de <strong>seguimiento ocular</strong> para analizar cómo los usuarios interactúan visualmente con una interfaz web.</p>
+                
+                <h3>¿Qué vamos a hacer?</h3>
+                <ol>
+                    <li><strong>Calibración:</strong> Ajustaremos el sistema a tu mirada (2-3 minutos)</li>
+                    <li><strong>Tarea de usabilidad:</strong> Completarás una tarea simple en una página web (60 segundos)</li>
+                    <li><strong>Visualización:</strong> Veremos un mapa de calor con tus zonas de atención</li>
+                </ol>
+
+                <h3>Requisitos técnicos</h3>
+                <ul>
+                    <li>Permitir acceso a tu cámara web</li>
+                    <li>Mantener tu rostro visible durante el proceso</li>
+                    <li>Evitar movimientos bruscos</li>
+                    <li>Ambiente con buena iluminación</li>
+                </ul>
+
+                <div class="privacy-note">
+                    <strong>Privacidad:</strong> Las imágenes de tu cámara se procesan localmente en tu navegador y no se almacenan ni transmiten a ningún servidor.
+                </div>
+            </section>
+
+            <section class="instructions-card">
+                <h3>Antes de comenzar</h3>
+                <ul class="checklist">
+                    <li>Siéntate cómodamente frente a tu pantalla</li>
+                    <li>Asegúrate de tener buena iluminación</li>
+                    <li>Coloca tu rostro centrado en la cámara</li>
+                    <li>Ten aproximadamente 5 minutos disponibles</li>
+                </ul>
+            </section>
+
+            <div class="action-container">
+                <button id="startBtn" class="btn-primary">Iniciar Calibración</button>
+                <p class="help-text">Al hacer clic, se te pedirá permiso para acceder a tu cámara</p>
+            </div>
+        </main>
+
+        <footer class="welcome-footer">
+            <p>Proyecto académico de análisis de usabilidad • 2025</p>
+        </footer>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/welcome.js"></script>
+</body>
+</html>
